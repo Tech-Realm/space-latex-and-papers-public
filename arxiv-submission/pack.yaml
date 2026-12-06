@@ -1,0 +1,31 @@
+name: arxiv-submission
+version: 1.0.0
+category: documents-research
+summary: "Package a paper for arXiv: flatten inputs, remove all comments, include the .bbl, only used figures, size checks, tar.gz."
+needs: {env: [], tools: [python3, tectonic, tar]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own spec and code, MIT"
+status: tested
+proven: false
+public_candidate: true
+routes:
+  - id: local
+    cost: local
+    needs: {tools: [python3, tectonic, tar], env: []}
+    note: "follow spec/SPEC.md; run code/ on this machine"
+level: L2
+outcome_id: "arxiv-submission"
+outcome: "Package a paper for arXiv: flatten inputs, remove all comments, include the .bbl, only used figures, size checks, tar.gz."
+inputs: "see spec/SPEC.md Steps"
+tools: "python3, tectonic, tar"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verification: L0
+evidence: "outcome/results.json (run r_3c4ef6debf, route local, 2026-12-04; 3 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.76s local compute per run, API $0 (free route local)"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: local
+authored_by: agent:content

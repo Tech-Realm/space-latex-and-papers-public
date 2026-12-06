@@ -1,0 +1,7 @@
+checks:
+  - name: compile
+    run: "sh code/compile.sh outcome/fixtures/paper/main-final.tex outcome/out"
+    timeout: 600
+  - name: check
+    run: "sh code/check_paper.sh outcome/out/main-final.pdf 'A Test Pipeline Paper' 'Jane Doe and Rick Roe'"
+    expect_stdout: "OK"

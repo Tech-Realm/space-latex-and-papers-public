@@ -1,0 +1,10 @@
+checks:
+  - name: compile-for-bbl
+    run: "mkdir -p outcome/out && sed 's/\\[MARKUP\\]{changes}/[final]{changes}/' outcome/fixtures/paper/main.tex > outcome/fixtures/paper/main-arx.tex && tectonic -X compile --keep-intermediates --outdir outcome/out outcome/fixtures/paper/main-arx.tex; rm -f outcome/fixtures/paper/main-arx.tex"
+    timeout: 600
+  - name: pack
+    run: "sed 's/\\[MARKUP\\]{changes}/[final]{changes}/' outcome/fixtures/paper/main.tex > outcome/out/main.tex && cp outcome/fixtures/paper/refs.bib outcome/out/ && python3 code/arxiv_pack.py outcome/out outcome/out/arxiv.tar.gz --main main.tex --bbl outcome/out/main-arx.bbl"
+    expect_stdout: "arXiv package"
+  - name: no-comments-in-tar
+    run: "tar -xzOf outcome/out/arxiv.tar.gz main.tex | grep -c '%' || true"
+    expect_regex: "^0$"

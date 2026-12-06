@@ -1,0 +1,9 @@
+checks:
+  - name: strip
+    run: "python3 code/strip_internal.py outcome/fixtures/paper outcome/out/journal --main main.tex"
+    expect_stdout: "clean"
+  - name: no-internal-left
+    run: "! grep -nE '%\\s*(TODO|DRAFT|REF#)' outcome/out/journal/main.tex"
+  - name: leak-detected
+    run: "mkdir -p outcome/out/leaky && cp outcome/fixtures/paper/* outcome/out/leaky/ && echo 'see /drive-backup/x' >> outcome/out/leaky/main.tex && python3 code/strip_internal.py outcome/out/leaky outcome/out/leaky-j --main main.tex"
+    expect_exit: 1

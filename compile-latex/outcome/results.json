@@ -1,0 +1,96 @@
+{
+  "1.0.0": {
+    "at": "2026-12-06",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 3.24
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:16:21",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_cefa59c80c",
+        "secs": 0.59
+      },
+      {
+        "at": "2026-12-04T17:59:18",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_4dca1c91f3",
+        "secs": 3.48
+      },
+      {
+        "at": "2026-12-04T17:59:21",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_a6e6494201",
+        "secs": 3.1
+      },
+      {
+        "at": "2026-12-04T17:59:25",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_d286e08303",
+        "secs": 3.79
+      },
+      {
+        "at": "2026-12-04T18:11:33",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_1f31f4dfaa",
+        "secs": 4.67
+      },
+      {
+        "at": "2026-12-04T18:11:39",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_6d6282285a",
+        "secs": 5.55
+      },
+      {
+        "at": "2026-12-04T18:11:43",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_38234b979b",
+        "secs": 3.45
+      },
+      {
+        "at": "2026-12-06T14:54:23",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local",
+        "run": "r_97c50825e5",
+        "secs": 1.31
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 8,
+      "total": 8
+    },
+    "route": "local",
+    "run": "r_97c50825e5",
+    "secs": 1.31,
+    "total": 2
+  }
+}

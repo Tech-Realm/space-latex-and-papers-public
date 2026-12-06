@@ -1,0 +1,14 @@
+checks:
+  - name: build-both
+    run: "sh code/make_versions.sh outcome/fixtures/paper/main.tex outcome/out"
+    timeout: 900
+  - name: marked-has-addition
+    run: "sh ../compile-latex/code/check_paper.sh outcome/out/main-marked.pdf 'tested from 0.5 to 15 px'"
+    expect_stdout: "OK"
+  - name: clean-drops-deletion
+    run: "pdftotext outcome/out/main-clean.pdf - | grep -c 'This sentence was removed' || true"
+    expect_regex: "^0$"
+  - name: response-letter
+    run: "sh ../compile-latex/code/compile.sh code/response_to_referee.tex outcome/out >/dev/null && sh ../compile-latex/code/check_paper.sh outcome/out/response_to_referee.pdf 'Referee comment 2'"
+    timeout: 600
+    expect_stdout: "OK"

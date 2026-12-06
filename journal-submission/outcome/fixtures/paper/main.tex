@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[MARKUP]{changes}
+\definechangesauthor[name={R1}, color=black]{R1}
+\setaddedmarkup{\textbf{#1}}
+\setdeletedmarkup{}
+\begin{document}
+\title{A Test Pipeline Paper}
+\author{A. Author \and B. Author}
+\maketitle
+\section{Introduction}
+Pipelines need calibration \cite{doe2024}. % REF#1 referee asked for the citation
+We describe the method in Section~\ref{sec:method}.
+\added[id=R1]{The threshold was tested from 0.5 to 15 px.} % REF#2
+\deleted[id=R1]{This sentence was removed.}
+\section{Method}\label{sec:method}
+% TODO(text, Ref #3): add one line on the stray-light model
+% DRAFT - reword
+The method has three steps.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
